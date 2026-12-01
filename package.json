@@ -8,6 +8,7 @@
     "build": "vite build",
     "build:watch": "vite build --watch",
     "live": "node scripts/live-preview.mjs",
+    "push": "node scripts/auto-push.mjs",
     "setup:tidb": "node scripts/setup-tidb.mjs",
     "tidb:server": "node tidb-server/server.js",
     "preview": "vite preview"

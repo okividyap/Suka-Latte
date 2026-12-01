@@ -39,7 +39,7 @@ class PrintGatewayService {
       if (saved) return JSON.parse(saved);
     } catch (e) {}
     return {
-      gatewayUrl: import.meta.env.VITE_PRINT_GATEWAY_URL || 'http://localhost:4000',
+      gatewayUrl: import.meta.env.VITE_PRINT_GATEWAY_URL || 'http://sukalatte.id:4000',
       autoSendToBridge: false,
       printers: {
         BAR: {

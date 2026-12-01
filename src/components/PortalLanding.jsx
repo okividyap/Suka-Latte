@@ -8,8 +8,12 @@ export default function PortalLanding() {
   const { tables, staffSession, outletConfig } = useApp();
   const [selectedTable, setSelectedTable] = useState('T05');
 
-  const baseUrl = `${window.location.origin}${window.location.pathname}`;
-  const customerUrl = `${baseUrl}#/customer/${selectedTable}`;
+  const configuredPublicUrl = (
+    outletConfig?.publicUrl ||
+    window?.COFFEEFLOW_TIDB_CONFIG?.publicBaseUrl ||
+    'https://sukalatte.com'
+  ).replace(/\/+$/, '');
+  const customerUrl = `${configuredPublicUrl}/#/customer/${selectedTable}`;
 
   return (
     <div className="min-h-screen bg-stone-950 text-stone-100 flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
@@ -21,7 +25,7 @@ export default function PortalLanding() {
             <span>{outletConfig.name} • Sistem Terpisah (QR Customer vs Akun Server)</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-            CoffeeFlow POS
+            {outletConfig?.name || 'Suka Latte POS'}
           </h1>
           <p className="text-sm text-stone-400 max-w-2xl mx-auto">
             Pilih akses di bawah ini. Orderan dari <b>QR Customer</b> tetap masuk secara <i>real-time</i> ke <b>Akun Server</b>, tetapi tampilan dan fitur keduanya dipisahkan sepenuhnya.

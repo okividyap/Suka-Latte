@@ -16,6 +16,8 @@ export default function StoreSettings() {
 
   const [form, setForm] = useState({
     name: outletConfig.name || '',
+    publicUrl: outletConfig.publicUrl || 'https://sukalatte.com',
+    altPublicUrl: outletConfig.altPublicUrl || 'http://sukalatte.id',
     address: outletConfig.address || '',
     phone: outletConfig.phone || '',
     receiptFooter: outletConfig.receiptFooter || '',
@@ -27,18 +29,18 @@ export default function StoreSettings() {
 
   const [cloudForm, setCloudForm] = useState({
     mode: cloudConfig?.mode || 'API_SERVER',
-    apiUrl: cloudConfig?.apiUrl || 'http://localhost:4100',
+    apiUrl: cloudConfig?.apiUrl || 'https://sukalatte.com',
     apiKey: cloudConfig?.apiKey || '',
-    outletSlug: cloudConfig?.outletSlug || 'coffeeflow-dps',
+    outletSlug: cloudConfig?.outletSlug || 'suka-latte',
     enabled: !!cloudConfig?.enabled
   });
 
   useEffect(() => {
     setCloudForm({
       mode: cloudConfig?.mode || 'API_SERVER',
-      apiUrl: cloudConfig?.apiUrl || 'http://localhost:4100',
+      apiUrl: cloudConfig?.apiUrl || 'https://sukalatte.com',
       apiKey: cloudConfig?.apiKey || '',
-      outletSlug: cloudConfig?.outletSlug || 'coffeeflow-dps',
+      outletSlug: cloudConfig?.outletSlug || 'suka-latte',
       enabled: !!cloudConfig?.enabled
     });
   }, [cloudConfig]);
@@ -52,6 +54,8 @@ export default function StoreSettings() {
     updateOutletConfig(
       {
         name: form.name.trim() || outletConfig.name,
+        publicUrl: (form.publicUrl || 'https://sukalatte.com').trim().replace(/\/+$/, ''),
+        altPublicUrl: (form.altPublicUrl || 'http://sukalatte.id').trim().replace(/\/+$/, ''),
         address: form.address.trim(),
         phone: form.phone.trim(),
         receiptFooter: form.receiptFooter,
@@ -150,6 +154,29 @@ export default function StoreSettings() {
                 onChange={(e) => setForm(prev => ({ ...prev, name: e.target.value }))}
                 className="w-full p-2.5 border border-stone-300 rounded-xl font-bold text-sm"
               />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="font-bold text-stone-700 block mb-1">Domain Utama QR Menu (HTTPS)</label>
+                <input
+                  type="url"
+                  value={form.publicUrl}
+                  onChange={(e) => setForm(prev => ({ ...prev, publicUrl: e.target.value }))}
+                  placeholder="https://sukalatte.com"
+                  className="w-full p-2.5 border border-stone-300 rounded-xl font-mono text-xs font-bold text-amber-900"
+                />
+              </div>
+              <div>
+                <label className="font-bold text-stone-700 block mb-1">Domain Alternatif QR Menu</label>
+                <input
+                  type="url"
+                  value={form.altPublicUrl}
+                  onChange={(e) => setForm(prev => ({ ...prev, altPublicUrl: e.target.value }))}
+                  placeholder="http://sukalatte.id"
+                  className="w-full p-2.5 border border-stone-300 rounded-xl font-mono text-xs"
+                />
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -304,14 +331,14 @@ export default function StoreSettings() {
                 placeholder={
                   cloudForm.mode === 'DATA_SERVICE'
                     ? 'https://ap-southeast-1.data.tidbcloud.com/api/v1beta/app/.../endpoint/snapshot'
-                    : 'http://localhost:4100'
+                    : 'https://sukalatte.com'
                 }
                 className="w-full p-2.5 border border-stone-300 rounded-xl font-mono text-[11px]"
               />
               <p className="text-[10px] text-stone-400 mt-1">
                 {cloudForm.mode === 'DATA_SERVICE'
                   ? 'Masukkan URL endpoint dari TiDB Cloud Data Service App Anda.'
-                  : 'Jalankan "cd tidb-server && npm install && npm start" lalu gunakan http://localhost:4100 (atau IP LAN komputer kasir).'}
+                  : 'Gunakan domain publik Suka Latte (https://sukalatte.com atau http://sukalatte.id) yang diarahkan ke tidb-server.'}
               </p>
             </div>
 

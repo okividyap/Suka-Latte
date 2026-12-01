@@ -389,18 +389,29 @@ export const AppProvider = ({ children }) => {
 
   // Dynamic Outlet / Store Config (editable by Super Admin)
   const [outletConfig, setOutletConfig] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_OUTLET);
-      if (saved) return JSON.parse(saved);
-    } catch (e) {}
-    return {
+    const defaults = {
       ...DEFAULT_OUTLET_CONFIG,
+      publicUrl: DEFAULT_OUTLET_CONFIG.publicUrl || 'https://sukalatte.com',
+      altPublicUrl: DEFAULT_OUTLET_CONFIG.altPublicUrl || 'http://sukalatte.id',
       taxEnabled: true,
       taxRate: 0.10,
       serviceChargeEnabled: false,
       serviceChargeRate: 0.05,
-      receiptFooter: 'Terima Kasih Telah Berkunjung!\nFollow IG: @coffeeflow.dps'
+      receiptFooter: 'Terima Kasih Telah Berkunjung!\nFollow IG: @sukalatte.id'
     };
+    try {
+      const saved = localStorage.getItem(STORAGE_OUTLET);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return {
+          ...defaults,
+          ...parsed,
+          publicUrl: parsed.publicUrl || defaults.publicUrl,
+          altPublicUrl: parsed.altPublicUrl || defaults.altPublicUrl
+        };
+      }
+    } catch (e) {}
+    return defaults;
   });
 
   const [orders, setOrders] = useState(() => {

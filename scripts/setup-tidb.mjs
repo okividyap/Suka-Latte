@@ -25,7 +25,7 @@ async function main() {
     const modeChoice = (await rl.question('Pilih mode [1/2] (default 1): ')).trim();
     const mode = modeChoice === '2' ? 'DATA_SERVICE' : 'API_SERVER';
 
-    let apiUrl = 'http://localhost:4100';
+    let apiUrl = 'https://sukalatte.com';
     let tidbHost = 'gateway01.ap-southeast-1.prod.aws.tidbcloud.com';
     let tidbPort = '4000';
     let tidbUser = '';
@@ -35,7 +35,7 @@ async function main() {
     if (mode === 'DATA_SERVICE') {
       apiUrl = (await rl.question('Masukkan URL Endpoint TiDB Cloud Data Service: ')).trim();
     } else {
-      const customUrl = (await rl.question('URL TiDB Sync Server (Enter untuk http://localhost:4100): ')).trim();
+      const customUrl = (await rl.question('URL TiDB Sync Server (Enter untuk https://sukalatte.com): ')).trim();
       if (customUrl) apiUrl = customUrl;
       tidbHost = (await rl.question('TiDB Cloud Host (contoh gateway01...tidbcloud.com): ')).trim() || tidbHost;
       tidbPort = (await rl.question('TiDB Cloud Port (Enter untuk 4000): ')).trim() || '4000';
@@ -45,7 +45,7 @@ async function main() {
     }
 
     const apiKey = (await rl.question('API Key / Token Keamanan (opsional, Enter jika kosong): ')).trim();
-    const outletSlug = (await rl.question('Outlet Slug (Enter untuk coffeeflow-dps): ')).trim() || 'coffeeflow-dps';
+    const outletSlug = (await rl.question('Outlet Slug (Enter untuk suka-latte): ')).trim() || 'suka-latte';
     const enableAns = (await rl.question('Aktifkan sinkronisasi TiDB Cloud sekarang? [Y/n] (default Y): ')).trim().toLowerCase();
     const enabled = enableAns !== 'n' && enableAns !== 'no';
 
@@ -80,7 +80,7 @@ VITE_TIDB_MODE=${mode}
 VITE_TIDB_API_URL=${apiUrl}
 VITE_TIDB_API_KEY=${apiKey}
 VITE_OUTLET_SLUG=${outletSlug}
-VITE_PRINT_GATEWAY_URL=http://localhost:4000
+VITE_PRINT_GATEWAY_URL=http://sukalatte.id:4000
 `;
     fs.writeFileSync(path.join(rootDir, '.env'), envContent, 'utf8');
 

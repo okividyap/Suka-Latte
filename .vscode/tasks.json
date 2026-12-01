@@ -2,6 +2,17 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "Auto Commit & Push ke GitHub (Suka-Latte)",
+      "type": "shell",
+      "command": "npm run push",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
       "label": "Atur Koneksi TiDB Cloud (URL & API Key)",
       "type": "shell",
       "command": "npm run setup:tidb",

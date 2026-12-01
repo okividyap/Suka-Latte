@@ -3,8 +3,10 @@ import { STATIONS } from '../constants/orderStatus';
 
 export const OUTLET_CONFIG = {
   id: 'outlet-01',
-  name: 'CoffeeFlow Specialty Coffee',
-  slug: 'coffeeflow-dps',
+  name: 'Suka Latte Coffee Shop',
+  slug: 'suka-latte',
+  publicUrl: 'https://sukalatte.com',
+  altPublicUrl: 'http://sukalatte.id',
   address: 'Jl. Danau Tamblingan No. 88, Sanur, Denpasar',
   phone: '(0361) 288-779',
   timezone: 'Asia/Makassar',

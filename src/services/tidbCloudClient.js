@@ -61,7 +61,7 @@ class TiDBCloudService {
         mode: raw.mode === 'DATA_SERVICE' ? 'DATA_SERVICE' : 'API_SERVER',
         apiUrl,
         apiKey: String(raw.apiKey || '').trim(),
-        outletSlug: String(raw.outletSlug || 'coffeeflow-dps').trim() || 'coffeeflow-dps',
+        outletSlug: String(raw.outletSlug || 'suka-latte').trim() || 'suka-latte',
         enabled: !!(raw.enabled && isValidHttpUrl(apiUrl) && !blockedMixedContent)
       };
     };
@@ -102,9 +102,9 @@ class TiDBCloudService {
     const envUrl = normalizeBaseUrl(import.meta.env.VITE_TIDB_API_URL || '');
     return sanitizeConfig({
       mode: import.meta.env.VITE_TIDB_MODE === 'DATA_SERVICE' ? 'DATA_SERVICE' : 'API_SERVER',
-      apiUrl: envUrl || 'http://localhost:4100',
+      apiUrl: envUrl || 'https://sukalatte.com',
       apiKey: String(import.meta.env.VITE_TIDB_API_KEY || '').trim(),
-      outletSlug: String(import.meta.env.VITE_OUTLET_SLUG || 'coffeeflow-dps').trim() || 'coffeeflow-dps',
+      outletSlug: String(import.meta.env.VITE_OUTLET_SLUG || 'suka-latte').trim() || 'suka-latte',
       enabled: !!(envUrl && isValidHttpUrl(envUrl))
     });
   }
@@ -116,7 +116,7 @@ class TiDBCloudService {
       mode: newConfig.mode === 'DATA_SERVICE' ? 'DATA_SERVICE' : 'API_SERVER',
       apiUrl,
       apiKey: String(newConfig.apiKey || '').trim(),
-      outletSlug: String(newConfig.outletSlug || 'coffeeflow-dps').trim() || 'coffeeflow-dps',
+      outletSlug: String(newConfig.outletSlug || 'suka-latte').trim() || 'suka-latte',
       enabled: !!(newConfig.enabled && isValidHttpUrl(apiUrl))
     };
     this.lastVersion = 0;
@@ -172,7 +172,7 @@ class TiDBCloudService {
     if (!isValidHttpUrl(this.config.apiUrl)) {
       return {
         ok: false,
-        message: 'URL TiDB Cloud API tidak valid. Gunakan awalan http:// atau https:// (contoh: http://localhost:4100).'
+        message: 'URL TiDB Cloud API tidak valid. Gunakan awalan http:// atau https:// (contoh: https://sukalatte.com atau http://sukalatte.id).'
       };
     }
 

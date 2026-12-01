@@ -1,18 +1,27 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { useApp } from '../../context/AppContext';
-import { QrCode, ExternalLink, Printer } from 'lucide-react';
+import { ExternalLink, Printer, Globe } from 'lucide-react';
 import { OUTLET_CONFIG } from '../../data/seedData';
 
 export default function QrTablesManager() {
   const { tables, outletConfig } = useApp();
-  const baseUrl = `${window.location.origin}${window.location.pathname}`;
-  const isLocalHost =
-    window.location.hostname === 'localhost' ||
-    window.location.hostname === '127.0.0.1';
+  const primaryDomain = (
+    outletConfig?.publicUrl ||
+    window?.COFFEEFLOW_TIDB_CONFIG?.publicBaseUrl ||
+    'https://sukalatte.com'
+  ).replace(/\/+$/, '');
+  const altDomain = (
+    outletConfig?.altPublicUrl ||
+    window?.COFFEEFLOW_TIDB_CONFIG?.altBaseUrl ||
+    'http://sukalatte.id'
+  ).replace(/\/+$/, '');
+
+  const [selectedDomain, setSelectedDomain] = useState(primaryDomain);
+  const activeBaseUrl = selectedDomain.replace(/\/+$/, '');
 
   const handlePrintStandee = (table) => {
-    const url = `${baseUrl}#/customer/${table.table_code}`;
+    const url = `${activeBaseUrl}/#/customer/${table.table_code}`;
     const win = window.open('', '_blank');
     if (!win) return;
     win.document.write(`
@@ -44,34 +53,51 @@ export default function QrTablesManager() {
 
   return (
     <div className="min-h-screen bg-stone-100 p-4 sm:p-6 lg:p-8 space-y-6">
-      <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
         <div>
-          <div className="flex items-center space-x-2">
+          <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
               QR Code Meja Customer
             </h1>
             <span className="text-xs font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full border border-amber-200">
               {tables.length} Meja Aktif
             </span>
-            <span className={`text-[10px] font-black px-2 py-0.5 rounded-full border ${
-              isLocalHost
-                ? 'bg-red-50 text-red-700 border-red-200'
-                : 'bg-emerald-50 text-emerald-800 border-emerald-200'
-            }`}>
-              {isLocalHost ? 'Mode Lokal (Hanya Komputer Ini)' : 'HTTPS Publik • Siap Scan iPhone & Android'}
+            <span className="text-[10px] font-black px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-800 border-emerald-200">
+              Publik • Siap Scan Apple (iPhone) &amp; Android
             </span>
           </div>
           <p className="text-xs text-stone-500 mt-0.5">
-            {isLocalHost
-              ? 'Publish proyek ke GitHub Pages lalu buka dari URL HTTPS GitHub Pages agar QR Standee ini bisa di-scan langsung dari kamera HP Apple (iPhone) & Android mana saja.'
-              : 'Cetak QR standee untuk diletakkan di meja pelanggan. Langsung bisa di-scan kamera bawaan iPhone (Apple) & Android tanpa instal aplikasi.'}
+            Semua QR meja otomatis mengarah ke domain publik Suka Latte (tanpa localhost) agar langsung bisa di-scan kamera HP Apple &amp; Android.
           </p>
+        </div>
+
+        {/* Pilih Domain QR (https://sukalatte.com atau http://sukalatte.id) */}
+        <div className="flex items-center space-x-2 bg-stone-100 p-1.5 rounded-xl border border-stone-200 text-xs">
+          <Globe className="w-4 h-4 text-amber-700 ml-1.5 flex-shrink-0" />
+          <button
+            type="button"
+            onClick={() => setSelectedDomain(primaryDomain)}
+            className={`px-3 py-1.5 rounded-lg font-mono font-bold transition ${
+              activeBaseUrl === primaryDomain ? 'bg-stone-900 text-amber-300 shadow' : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            {primaryDomain}
+          </button>
+          <button
+            type="button"
+            onClick={() => setSelectedDomain(altDomain)}
+            className={`px-3 py-1.5 rounded-lg font-mono font-bold transition ${
+              activeBaseUrl === altDomain ? 'bg-stone-900 text-amber-300 shadow' : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            {altDomain}
+          </button>
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {tables.map(table => {
-          const customerUrl = `${baseUrl}#/customer/${table.table_code}`;
+          const customerUrl = `${activeBaseUrl}/#/customer/${table.table_code}`;
           return (
             <div
               key={table.id}
@@ -82,7 +108,7 @@ export default function QrTablesManager() {
                   {table.section}
                 </span>
                 <h3 className="text-lg font-black text-stone-900 mt-1">{table.display_name}</h3>
-                <p className="text-[11px] font-mono text-stone-400">Token: {table.qr_token_hash}</p>
+                <p className="text-[10px] font-mono text-amber-800 break-all mt-0.5">{customerUrl}</p>
               </div>
 
               <div className="p-3 bg-stone-50 border border-stone-200 rounded-2xl">
