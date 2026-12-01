@@ -391,8 +391,8 @@ export const AppProvider = ({ children }) => {
   const [outletConfig, setOutletConfig] = useState(() => {
     const defaults = {
       ...DEFAULT_OUTLET_CONFIG,
-      publicUrl: DEFAULT_OUTLET_CONFIG.publicUrl || 'https://sukalatte.com',
-      altPublicUrl: DEFAULT_OUTLET_CONFIG.altPublicUrl || 'http://sukalatte.id',
+      publicUrl: DEFAULT_OUTLET_CONFIG.publicUrl || 'https://okividyap.github.io/Suka-Latte',
+      altPublicUrl: DEFAULT_OUTLET_CONFIG.altPublicUrl || 'http://192.168.18.61:3001',
       taxEnabled: true,
       taxRate: 0.10,
       serviceChargeEnabled: false,
@@ -403,11 +403,19 @@ export const AppProvider = ({ children }) => {
       const saved = localStorage.getItem(STORAGE_OUTLET);
       if (saved) {
         const parsed = JSON.parse(saved);
+        const migratedPublic =
+          !parsed.publicUrl || parsed.publicUrl === 'https://sukalatte.com'
+            ? defaults.publicUrl
+            : parsed.publicUrl;
+        const migratedAlt =
+          !parsed.altPublicUrl || parsed.altPublicUrl === 'http://sukalatte.id'
+            ? defaults.altPublicUrl
+            : parsed.altPublicUrl;
         return {
           ...defaults,
           ...parsed,
-          publicUrl: parsed.publicUrl || defaults.publicUrl,
-          altPublicUrl: parsed.altPublicUrl || defaults.altPublicUrl
+          publicUrl: migratedPublic,
+          altPublicUrl: migratedAlt
         };
       }
     } catch (e) {}

@@ -9,15 +9,17 @@ export default function QrTablesManager() {
   const primaryDomain = (
     outletConfig?.publicUrl ||
     window?.COFFEEFLOW_TIDB_CONFIG?.publicBaseUrl ||
-    'https://sukalatte.com'
+    'https://okividyap.github.io/Suka-Latte'
   ).replace(/\/+$/, '');
   const altDomain = (
     outletConfig?.altPublicUrl ||
     window?.COFFEEFLOW_TIDB_CONFIG?.altBaseUrl ||
-    'http://sukalatte.id'
+    'http://192.168.18.61:3001'
   ).replace(/\/+$/, '');
 
-  const [selectedDomain, setSelectedDomain] = useState(primaryDomain);
+  const [selectedDomain, setSelectedDomain] = useState(() =>
+    window.location.hostname.endsWith('.github.io') ? primaryDomain : altDomain
+  );
   const activeBaseUrl = selectedDomain.replace(/\/+$/, '');
 
   const handlePrintStandee = (table) => {

@@ -16,8 +16,8 @@ export default function StoreSettings() {
 
   const [form, setForm] = useState({
     name: outletConfig.name || '',
-    publicUrl: outletConfig.publicUrl || 'https://sukalatte.com',
-    altPublicUrl: outletConfig.altPublicUrl || 'http://sukalatte.id',
+    publicUrl: outletConfig.publicUrl || 'https://okividyap.github.io/Suka-Latte',
+    altPublicUrl: outletConfig.altPublicUrl || 'http://192.168.18.61:3001',
     address: outletConfig.address || '',
     phone: outletConfig.phone || '',
     receiptFooter: outletConfig.receiptFooter || '',
@@ -29,7 +29,7 @@ export default function StoreSettings() {
 
   const [cloudForm, setCloudForm] = useState({
     mode: cloudConfig?.mode || 'API_SERVER',
-    apiUrl: cloudConfig?.apiUrl || 'https://sukalatte.com',
+    apiUrl: cloudConfig?.apiUrl || 'http://192.168.18.61:4100',
     apiKey: cloudConfig?.apiKey || '',
     outletSlug: cloudConfig?.outletSlug || 'suka-latte',
     enabled: !!cloudConfig?.enabled
@@ -38,7 +38,7 @@ export default function StoreSettings() {
   useEffect(() => {
     setCloudForm({
       mode: cloudConfig?.mode || 'API_SERVER',
-      apiUrl: cloudConfig?.apiUrl || 'https://sukalatte.com',
+      apiUrl: cloudConfig?.apiUrl || 'http://192.168.18.61:4100',
       apiKey: cloudConfig?.apiKey || '',
       outletSlug: cloudConfig?.outletSlug || 'suka-latte',
       enabled: !!cloudConfig?.enabled

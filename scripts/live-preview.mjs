@@ -1,5 +1,6 @@
 import http from 'node:http';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { exec } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -90,11 +91,24 @@ server.on('error', (err) => {
   process.exit(1);
 });
 
-server.listen(PORT, '127.0.0.1', () => {
-  const url = `http://127.0.0.1:${PORT}/`;
+function getLanIp() {
+  const nets = os.networkInterfaces();
+  for (const name of Object.keys(nets)) {
+    for (const net of nets[name] || []) {
+      if (net.family === 'IPv4' && !net.internal) {
+        return net.address;
+      }
+    }
+  }
+  return '127.0.0.1';
+}
+
+server.listen(PORT, '0.0.0.0', () => {
+  const lanIp = getLanIp();
+  const url = `http://${lanIp}:${PORT}/`;
   console.log('====================================================');
-  console.log('  CoffeeFlow POS — Local Live Server Aktif');
-  console.log(`  Buka di Browser : ${url}`);
+  console.log('  Suka Latte POS — Local & Wi-Fi HP Server Aktif');
+  console.log(`  Buka di HP & Laptop : ${url}`);
   console.log('  Tekan Ctrl+C untuk menghentikan server');
   console.log('====================================================');
   openBrowser(url);

@@ -8,12 +8,21 @@ export default function PortalLanding() {
   const { tables, staffSession, outletConfig } = useApp();
   const [selectedTable, setSelectedTable] = useState('T05');
 
-  const configuredPublicUrl = (
+  const githubPagesUrl = (
     outletConfig?.publicUrl ||
     window?.COFFEEFLOW_TIDB_CONFIG?.publicBaseUrl ||
-    'https://sukalatte.com'
+    'https://okividyap.github.io/Suka-Latte'
   ).replace(/\/+$/, '');
-  const customerUrl = `${configuredPublicUrl}/#/customer/${selectedTable}`;
+  const wifiLanUrl = (
+    outletConfig?.altPublicUrl ||
+    window?.COFFEEFLOW_TIDB_CONFIG?.altBaseUrl ||
+    'http://192.168.18.61:3001'
+  ).replace(/\/+$/, '');
+  const [qrMode, setQrMode] = useState(() =>
+    window.location.hostname.endsWith('.github.io') ? 'GITHUB' : 'WIFI'
+  );
+  const activeQrBase = qrMode === 'GITHUB' ? githubPagesUrl : wifiLanUrl;
+  const customerUrl = `${activeQrBase}/#/customer/${selectedTable}`;
 
   return (
     <div className="min-h-screen bg-stone-950 text-stone-100 flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
@@ -71,8 +80,32 @@ export default function PortalLanding() {
                       </option>
                     ))}
                   </select>
-                  <p className="text-[10px] text-stone-500">
-                    Scan QR di atas atau klik tombol di bawah untuk membuka menu meja {selectedTable}.
+                  <div className="flex gap-1.5 pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setQrMode('WIFI')}
+                      className={`flex-1 py-1 px-2 rounded-lg text-[10px] font-bold border transition ${
+                        qrMode === 'WIFI'
+                          ? 'bg-emerald-600 text-white border-emerald-500'
+                          : 'bg-stone-900 text-stone-400 border-stone-700'
+                      }`}
+                    >
+                      Wi-Fi HP (Langsung)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setQrMode('GITHUB')}
+                      className={`flex-1 py-1 px-2 rounded-lg text-[10px] font-bold border transition ${
+                        qrMode === 'GITHUB'
+                          ? 'bg-amber-600 text-white border-amber-500'
+                          : 'bg-stone-900 text-stone-400 border-stone-700'
+                      }`}
+                    >
+                      GitHub Pages
+                    </button>
+                  </div>
+                  <p className="text-[10px] font-mono text-amber-300/90 break-all">
+                    {customerUrl}
                   </p>
                 </div>
               </div>
