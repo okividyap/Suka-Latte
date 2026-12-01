@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buka CoffeeFlow POS — Live Server</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f5f5f4;
+        font-family: system-ui, -apple-system, sans-serif;
+        color: #1c1917;
+        padding: 20px;
+      }
+      .card {
+        max-width: 520px;
+        width: 100%;
+        background: #ffffff;
+        border: 1px solid #e7e5e4;
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+        line-height: 1.6;
+      }
+      .btn {
+        display: inline-block;
+        margin-top: 12px;
+        background: #d97706;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+        padding: 11px 20px;
+        border-radius: 12px;
+        font-size: 14px;
+      }
+      code {
+        background: #f5f5f4;
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2 style="margin: 0 0 8px;">☕ Membuka CoffeeFlow POS...</h2>
+      <p id="status" style="margin: 0 0 12px; font-size: 14px; color: #57534e;">
+        Mengarahkan otomatis ke aplikasi CoffeeFlow POS.
+      </p>
+      <a id="open-btn" class="btn" href="./dist/index.html#/">Buka CoffeeFlow POS</a>
+    </div>
+
+    <script>
+      (function () {
+        if (window.location.protocol === 'file:') {
+          document.getElementById('status').innerHTML =
+            'Anda membuka file ini langsung dari Finder (<code>file://</code>).<br/><br/>' +
+            '<b>Agar sistem tampil normal:</b><br/>' +
+            '1. Di VS Code: buka folder <code>qris-pos-system</code> (<b>File &rarr; Open Folder</b>), lalu klik kanan file ini &rarr; <b>Open with Live Server</b>.<br/>' +
+            '2. Atau klik 2x file <code>Jalankan_CoffeeFlow.command</code> di dalam folder proyek.';
+          document.getElementById('open-btn').style.display = 'none';
+          return;
+        }
+        var p = window.location.pathname;
+        var baseDir = p.substring(0, p.lastIndexOf('/') + 1);
+        var target = baseDir + 'dist/index.html' + (window.location.hash || '#/');
+        document.getElementById('open-btn').href = target;
+        window.location.replace(target);
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Atur Koneksi TiDB Cloud (URL & API Key)",
+      "type": "shell",
+      "command": "npm run setup:tidb",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "Jalankan TiDB Cloud Sync Server (Port 4100)",
+      "type": "shell",
+      "command": "npm run tidb:server",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Buka CoffeeFlow POS (Server Lokal Port 5500)",
+      "type": "shell",
+      "command": "npm run live",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Build Otomatis untuk Live Server (Watch Mode)",
+      "type": "shell",
+      "command": "npm run build:watch",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1c1917" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CoffeeFlow POS" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>CoffeeFlow POS — QR Menu & POS Terintegrasi</title>
+    <script src="./tidb-config.js"></script>
+  </head>
+  <body class="bg-stone-100 text-stone-800 antialiased font-sans">
+    <div id="root"></div>
+    <!-- LIVE_SERVER_FALLBACK_START -->
+    <div id="live-server-helper" style="display:none;max-width:520px;margin:64px auto;padding:28px;background:#fff;border:1px solid #e7e5e4;border-radius:20px;font-family:system-ui,-apple-system,sans-serif;box-shadow:0 10px 25px rgba(0,0,0,.06);line-height:1.6;">
+      <h2 style="margin:0 0 8px;font-size:20px;color:#1c1917;">☕ CoffeeFlow POS</h2>
+      <p id="helper-msg" style="margin:0 0 16px;font-size:14px;color:#57534e;">Sedang membuka aplikasi CoffeeFlow POS...</p>
+      <a id="helper-link" href="./dist/index.html#/" style="display:inline-block;background:#d97706;color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:12px;font-size:14px;">Buka Aplikasi Sekarang</a>
+    </div>
+    <script>
+      (function () {
+        var isVite = !!document.querySelector('script[src*="@vite/client"]');
+        if (isVite) return;
+
+        var helper = document.getElementById('live-server-helper');
+        var msg = document.getElementById('helper-msg');
+        var link = document.getElementById('helper-link');
+
+        if (window.location.protocol === 'file:') {
+          if (helper) helper.style.display = 'block';
+          if (msg) {
+            msg.innerHTML =
+              'File ini dibuka langsung via <b>file://</b> sehingga browser memblokir modul aplikasi modern.<br/><br/>' +
+              '<b>Cara termudah membuka sistem:</b><br/>' +
+              '1. Di <b>VS Code</b>: klik <b>File &rarr; Open Folder</b> lalu pilih folder <code>qris-pos-system</code>, kemudian klik kanan <code>BUKA_DI_LIVE_SERVER.html</code> &rarr; <b>Open with Live Server</b> (atau klik tombol <b>Go Live</b> di pojok kanan bawah).<br/>' +
+              '2. Atau <b>klik 2x file <code>Jalankan_CoffeeFlow.command</code></b> di Finder untuk langsung buka di browser.';
+          }
+          if (link) link.style.display = 'none';
+          return;
+        }
+
+        if (window.location.pathname.indexOf('/dist/') === -1) {
+          var p = window.location.pathname;
+          var baseDir = p.endsWith('/')
+            ? p
+            : p.endsWith('.html')
+            ? p.substring(0, p.lastIndexOf('/') + 1)
+            : p + '/';
+          var target = baseDir + 'dist/index.html' + (window.location.hash || '#/');
+          if (helper) helper.style.display = 'block';
+          if (link) link.href = target;
+          window.location.replace(target);
+        }
+      })();
+    </script>
+    <!-- LIVE_SERVER_FALLBACK_END -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

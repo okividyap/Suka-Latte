@@ -1,0 +1,9 @@
+{
+  "name": "coffeeflow-print-gateway",
+  "version": "1.0.0",
+  "description": "Local Print Gateway Bridge (Node.js TCP Socket Port 9100) untuk Printer Thermal LAN & Wi-Fi CoffeeFlow POS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
